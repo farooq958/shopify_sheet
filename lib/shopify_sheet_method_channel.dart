@@ -8,13 +8,6 @@ class MethodChannelShopifySheet extends ShopifySheetPlatform {
   final eventChannel = const EventChannel('shopify_sheet_events');
 
   @override
-  Future<String?> getPlatformVersion() async {
-    final version =
-        await methodChannel.invokeMethod<String>('getPlatformVersion');
-    return version;
-  }
-
-  @override
   Future<void> launchCheckout(
       String checkoutUrl, {
         ShopifySheetConfiguration? configuration,

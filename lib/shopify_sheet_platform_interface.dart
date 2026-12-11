@@ -15,10 +15,6 @@ abstract class ShopifySheetPlatform extends PlatformInterface {
     _instance = instance;
   }
 
-  Future<String?> getPlatformVersion() {
-    throw UnimplementedError('platformVersion() has not been implemented.');
-  }
-
   Future<void> launchCheckout(
       String checkoutUrl, {
         ShopifySheetConfiguration? configuration,

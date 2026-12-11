@@ -15,11 +15,7 @@ import 'package:shopify_sheet/shopify_sheet.dart';
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
-  testWidgets('getPlatformVersion test', (WidgetTester tester) async {
-    final ShopifySheet plugin = ShopifySheet();
-    final String? version = await plugin.getPlatformVersion();
-    // The version string depends on the host platform running the test, so
-    // just assert that some non-empty string is returned.
-    expect(version?.isNotEmpty, true);
+  testWidgets('closeCheckout succeeds when no checkout is open', (WidgetTester tester) async {
+    await expectLater(ShopifySheet().closeCheckout(), completes);
   });
 }

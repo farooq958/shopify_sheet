@@ -11,14 +11,14 @@ import XCTest
 
 class RunnerTests: XCTestCase {
 
-  func testGetPlatformVersion() {
+  func testLaunchCheckoutWithoutUrlFails() {
     let plugin = ShopifySheetPlugin()
 
-    let call = FlutterMethodCall(methodName: "getPlatformVersion", arguments: [])
+    let call = FlutterMethodCall(methodName: "launchCheckout", arguments: [String: Any]())
 
     let resultExpectation = expectation(description: "result block must be called.")
     plugin.handle(call) { result in
-      XCTAssertEqual(result as! String, "iOS " + UIDevice.current.systemVersion)
+      XCTAssertEqual((result as? FlutterError)?.code, "INVALID_ARGUMENTS")
       resultExpectation.fulfill()
     }
     waitForExpectations(timeout: 1)
