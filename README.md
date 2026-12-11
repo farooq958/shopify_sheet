@@ -92,19 +92,19 @@ dependencies {
 ```
 
 #### **2.4 Minimum SDK Version**
-Ensure that the `minSdkVersion` in your `build.gradle` file is set to at least `23`:
+Ensure that the `minSdkVersion` in your `build.gradle` file is set to at least `24`:
 
 ```gradle
 android {
     defaultConfig {
-        minSdkVersion 23
+        minSdkVersion 24
     }
 }
 ```
 
 ---
 ### **3. iOS Configuration**
-Set the iOS deployment target to at least `15.0`. Checkout Kit 4 is resolved through Swift Package Manager; its 4.x releases are not published to CocoaPods trunk.
+Set the iOS deployment target to at least `15.0`. Checkout Kit 4 is resolved through Swift Package Manager or CocoaPods.
 ### **4. Usage**
 
 #### **4.1 Launch Shopify Checkout**
@@ -148,7 +148,6 @@ class _ShopifyCheckoutDemoState extends State<ShopifyCheckoutDemo> {
           print("Checkout Completed: ${event.data?['order']}");
           break;
         case ShopifySheetEventType.canceled:
-          _shopifySheet.closeCheckout(); // close checkout programmatically
           print("Checkout Canceled");
           break;
         case ShopifySheetEventType.failed:
@@ -189,6 +188,9 @@ class _ShopifyCheckoutDemoState extends State<ShopifyCheckoutDemo> {
 - `failed` events carry a machine-readable `errorCode` next to the message.
 - `canceled` is still sent when the sheet closes, also after a `failed` checkout.
 - `title`, the colors and `closeButtonTintColor` now apply on Android too.
+- The sheet closes itself before `canceled`, so `closeCheckout()` is only needed to close an open checkout from your app. Calling it with no open checkout is no longer an error on iOS.
+- Android: `launchCheckout` fails with `CHECKOUT_ERROR` when the sheet cannot be shown.
+- `ShopifySheetConfiguration.preload` is gone, it never had an effect. So is `getPlatformVersion()`, which had no native implementation.
 - minimum iOS 15.
 
 ---

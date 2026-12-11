@@ -62,10 +62,6 @@ enum ShopifySheetEventType {
 }
 
 class ShopifySheet {
-  Future<String?> getPlatformVersion() {
-    return ShopifySheetPlatform.instance.getPlatformVersion();
-  }
-
   Future<void> launchCheckout(
       String checkoutUrl, {
         ShopifySheetConfiguration? configuration,
@@ -83,6 +79,7 @@ class ShopifySheet {
     });
   }
 
+  /// Closes an open checkout; does nothing when none is open. No [ShopifySheetEventType.canceled] follows.
   Future<void> closeCheckout() {
     return ShopifySheetPlatform.instance.closeCheckout();
   }
@@ -108,9 +105,6 @@ class ShopifySheetConfiguration {
   /// Close button tint color (hex string format: "#RRGGBB")
   final String? closeButtonTintColor;
 
-  /// Enable preloading of checkout
-  final bool? preload;
-
   /// Color scheme preference (light, dark, automatic, or web). `web` keeps the storefront's own checkout branding.
   final String? colorScheme;
 
@@ -120,7 +114,6 @@ class ShopifySheetConfiguration {
     this.backgroundColor,
     this.tintColor,
     this.closeButtonTintColor,
-    this.preload,
     this.colorScheme = 'automatic',
   });
 
@@ -136,7 +129,6 @@ class ShopifySheetConfiguration {
     Color? backgroundColor,
     Color? tintColor,
     Color? closeButtonTintColor,
-    bool? preload,
     String? colorScheme,
   }) {
     return ShopifySheetConfiguration(
@@ -145,7 +137,6 @@ class ShopifySheetConfiguration {
       backgroundColor: backgroundColor != null ? colorToHex(backgroundColor) : null,
       tintColor: tintColor != null ? colorToHex(tintColor) : null,
       closeButtonTintColor: closeButtonTintColor != null ? colorToHex(closeButtonTintColor) : null,
-      preload: preload,
       colorScheme: colorScheme ?? 'automatic',
     );
   }
@@ -158,7 +149,6 @@ class ShopifySheetConfiguration {
       if (backgroundColor != null) 'backgroundColor': backgroundColor,
       if (tintColor != null) 'tintColor': tintColor,
       if (closeButtonTintColor != null) 'closeButtonTintColor': closeButtonTintColor,
-      if (preload != null) 'preload': preload,
       if (colorScheme != null) 'colorScheme': colorScheme,
     };
   }

@@ -2,26 +2,26 @@ package com.checkoutsheetshopify.shopify_sheet
 
 import io.flutter.plugin.common.MethodCall
 import io.flutter.plugin.common.MethodChannel
-import kotlin.test.Test
 import org.mockito.Mockito
+import kotlin.test.Test
 
 /*
- * This demonstrates a simple unit test of the Kotlin portion of this plugin's implementation.
- *
- * Once you have built the plugin's example app, you can run these tests from the command
- * line by running `./gradlew testDebugUnitTest` in the `example/android/` directory, or
- * you can run them directly from IDEs that support JUnit such as Android Studio.
+ * Run with `./gradlew :shopify_sheet:testDebugUnitTest` in `example/android/`, after building the example app once.
  */
-
 internal class ShopifySheetPluginTest {
-  @Test
-  fun onMethodCall_getPlatformVersion_returnsExpectedValue() {
-    val plugin = ShopifySheetPlugin()
+    private val result: MethodChannel.Result = Mockito.mock(MethodChannel.Result::class.java)
 
-    val call = MethodCall("getPlatformVersion", null)
-    val mockResult: MethodChannel.Result = Mockito.mock(MethodChannel.Result::class.java)
-    plugin.onMethodCall(call, mockResult)
+    @Test
+    fun launchCheckout_withoutUrl_fails() {
+        ShopifySheetPlugin().onMethodCall(MethodCall("launchCheckout", emptyMap<String, Any>()), result)
 
-    Mockito.verify(mockResult).success("Android " + android.os.Build.VERSION.RELEASE)
-  }
+        Mockito.verify(result).error("INVALID_ARGUMENTS", "Checkout URL is null", null)
+    }
+
+    @Test
+    fun closeCheckout_withoutOpenCheckout_succeeds() {
+        ShopifySheetPlugin().onMethodCall(MethodCall("closeCheckout", null), result)
+
+        Mockito.verify(result).success("Checkout Closed")
+    }
 }

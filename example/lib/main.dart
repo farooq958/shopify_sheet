@@ -36,7 +36,6 @@ class _ShopifyCheckoutDemoState extends State<ShopifyCheckoutDemo> {
           break;
         case ShopifySheetEventType.canceled:
           print("Checkout Canceled");
-          _shopifySheet.closeCheckout();
           break;
         case ShopifySheetEventType.failed:
           print("Checkout Failed: ${event.errorCode} ${event.error}");

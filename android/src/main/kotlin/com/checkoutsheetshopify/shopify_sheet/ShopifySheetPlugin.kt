@@ -11,7 +11,6 @@ import com.shopify.checkoutkit.checkout.CheckoutHandle
 import com.shopify.checkoutkit.checkout.Color
 import com.shopify.checkoutkit.checkout.ColorScheme
 import com.shopify.checkoutkit.checkout.DefaultCheckoutListener
-import com.shopify.checkoutkit.checkout.Preloading
 import com.shopify.checkoutkit.checkout.ShopifyCheckout
 import io.flutter.embedding.engine.plugins.FlutterPlugin
 import io.flutter.embedding.engine.plugins.activity.ActivityAware
@@ -82,7 +81,13 @@ class ShopifySheetPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activ
         }
         try {
             applyConfiguration(configMap.orEmpty())
-            checkoutHandle = ShopifyCheckout.present(checkoutUrl, currentActivity, checkoutListener)
+            //null when the activity is going away or the sheet cannot be shown: no event follows, so it has to fail here
+            val handle = ShopifyCheckout.present(checkoutUrl, currentActivity, checkoutListener)
+            if (handle == null) {
+                result.error("CHECKOUT_ERROR", "Checkout could not be presented", null)
+                return
+            }
+            checkoutHandle = handle
             result.success("Checkout Launched")
         } catch (e: Exception) {
             Log.e(TAG, "Error launching checkout", e)
@@ -137,7 +142,7 @@ class ShopifySheetPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activ
                     headerBackground?.let { withHeaderBackgroundColor(it) }
                     webViewBackground?.let { withWebViewBackgroundColor(it) }
                     progressIndicator?.let { withProgressIndicatorColor(it) }
-                closeIconTint?.let { withCloseIconTintColor(it) }
+                    closeIconTint?.let { withCloseIconTintColor(it) }
                 }
             } else {
                 CheckoutAppearance.App(
@@ -145,12 +150,11 @@ class ShopifySheetPlugin : FlutterPlugin, MethodChannel.MethodCallHandler, Activ
                         headerBackground?.let { withHeaderBackgroundColor(it) }
                         webViewBackground?.let { withWebViewBackgroundColor(it) }
                         progressIndicator?.let { withProgressIndicatorColor(it) }
-                closeIconTint?.let { withCloseIconTintColor(it) }
+                        closeIconTint?.let { withCloseIconTintColor(it) }
                     }
                 )
             }
             (configMap["title"] as? String)?.let { config.title = it }
-            (configMap["preload"] as? Boolean)?.let { enabled -> config.preloading = Preloading { this.enabled = enabled } }
         }
     }
 

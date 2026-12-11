@@ -96,9 +96,6 @@ public class ShopifySheetPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
             if let title = config["title"] as? String {
                 configuration.title = title
             }
-            if let preload = config["preload"] as? Bool {
-                configuration.preloading.enabled = preload
-            }
         }
     }
 
@@ -110,7 +107,8 @@ public class ShopifySheetPlugin: NSObject, FlutterPlugin, FlutterStreamHandler {
                     result("Checkout Closed")
                 }
             } else {
-                result(FlutterError(code: "NO_ACTIVE_CHECKOUT", message: "No active checkout to close", details: nil))
+                //nothing to close is not an error, the sdk closes the sheet itself before `canceled` (same on android)
+                result("Checkout Closed")
             }
         }
     }
