@@ -35,5 +35,6 @@
 * `failed` events carry an `errorCode`
 * iOS: `closeCheckout` without an open checkout succeeds, like on Android
 * Android: `launchCheckout` fails when the sheet cannot be shown
+* Android: fix build with `android.builtInKotlin=false` on a JDK other than 17
 * Android: `title`, colors and `closeButtonTintColor` are applied
 * iOS: minimum iOS 15; the plugin sources exist once, shared by Swift Package Manager and CocoaPods
