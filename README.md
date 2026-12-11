@@ -104,7 +104,7 @@ android {
 
 ---
 ### **3. iOS Configuration**
-Set the iOS deployment target to at least `15.0`. Checkout Kit 4 is resolved through Swift Package Manager; its 4.0.0 release is not published to CocoaPods trunk.
+Set the iOS deployment target to at least `15.0`. Checkout Kit 4 is resolved through Swift Package Manager; its 4.x releases are not published to CocoaPods trunk.
 ### **4. Usage**
 
 #### **4.1 Launch Shopify Checkout**

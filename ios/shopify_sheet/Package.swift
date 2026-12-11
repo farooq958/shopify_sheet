@@ -10,7 +10,7 @@ let package = Package(
         .library(name: "shopify-sheet", targets: ["shopify_sheet"]),
     ],
     dependencies: [
-        .package(url: "https://github.com/Shopify/checkout-kit", from: "4.0.0"),
+        .package(url: "https://github.com/Shopify/checkout-kit", from: "4.2.0"),
     ],
     targets: [
         .target(

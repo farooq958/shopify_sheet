@@ -30,7 +30,7 @@ android {
     }
 
     dependencies {
-        implementation("com.shopify:checkout-kit:4.0.0")
+        implementation("com.shopify:checkout-kit:4.1.1")
         //the checkout model is serialized for dart with its own serializer; checkout-kit has this only at runtime
         implementation("org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3")
         implementation("androidx.appcompat:appcompat:1.7.1")
